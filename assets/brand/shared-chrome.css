@@ -1,0 +1,26 @@
+/* 0xAperture shared journal chrome — sourced from Eagle Reports site.css and eagle.css. */
+:root{color-scheme:dark;--carbon:#101513;--ivory:#e8e4d5;--sage:#91aa90;--line:#343d38;--muted:#a7b1a8;--mono:"DM Mono",monospace;--heading:"Space Grotesk",sans-serif;--body:Inter,system-ui,sans-serif}
+body{margin:0;background:var(--carbon);color:var(--ivory);font-family:var(--body);font-size:16px;line-height:1.6;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 24% 35%,#91aa900a,transparent 60%),linear-gradient(#91aa9007 1px,transparent 1px),linear-gradient(90deg,#91aa9007 1px,transparent 1px);background-size:auto,48px 48px,48px 48px;mask-image:linear-gradient(black,transparent 95%)}
+.shell{max-width:1260px;padding:48px 56px 24px;margin:auto;position:relative;min-height:100vh;display:flex;flex-direction:column}
+.journal{max-width:1140px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:19px;gap:20px}
+.sub-logo{width:190px;height:auto;display:block}
+.journal-top nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.journal-top nav a,.text-link{color:var(--sage);font:14px var(--mono);text-decoration:none}
+.journal-top nav a:hover,.text-link:hover{text-decoration:underline}
+footer{display:flex;justify-content:space-between;align-items:center;gap:18px;border-top:1px solid var(--line);padding-top:17px;font-size:13px;color:var(--muted)}
+.journal footer{margin-top:auto}
+.foot-label{font:400 13px/1.5 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--sage)}
+/* Neutralize legacy Chromatic header/footer geometry; do not change collection components. */
+.shell>.top{width:100%;max-width:none;margin:0;padding:0 0 19px;background:transparent;gap:20px}
+.shell>.top>a{flex:0 0 auto;line-height:0}
+.shell>.top .sub-logo{display:block;width:190px;height:auto}
+.shell>.top nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap;font:14px var(--mono)}
+.shell>.top nav a{color:var(--sage);font:14px var(--mono);text-decoration:none}
+.shell>.top nav a:hover{color:var(--sage);text-decoration:underline}
+.shell>main{flex:1;max-width:none;width:100%;margin:0;padding:0}
+.shell>footer{max-width:none;width:100%;background:transparent;padding:17px 0 0;margin-top:auto;gap:18px}
+@media(max-width:900px){.shell{padding:30px 32px 20px}}
+@media(max-width:710px){.shell{padding:24px 22px 20px}.shell>.top{flex-wrap:wrap}.shell>.top nav{gap:15px}.shell>.top nav a{font-size:13px}.shell>footer{font-size:12px;align-items:flex-start}.foot-label{font-size:11px;text-align:right}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
