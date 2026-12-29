@@ -1,6 +1,6 @@
 # Chromatic Collection by 0xAperture
 
-A static photography preset showcase with ten original Lightroom XMP looks, before/after comparisons, and a downloadable collection. Visitors cannot upload or select their own photographs. The Home link returns to https://0xaperture.com/.
+A static photography preset showcase with ten original Lightroom XMP looks, before/after comparisons, and a downloadable collection. Visitors cannot upload or select their own photographs. The rightmost 0xAperture navigation link returns to https://0xaperture.com/.
 
 ## Publish on GitHub Pages
 
