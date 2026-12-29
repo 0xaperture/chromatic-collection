@@ -2,7 +2,7 @@
 
 ## Volume 01 — gallery-only update
 
-- Added a Home link and linked the brand logos to the main 0xAperture landing page.
+- Added the rightmost 0xAperture navigation link and linked the brand logos to the main 0xAperture landing page.
 - Removed local photo preview, image selection, and related browser rendering logic.
 - Kept all ten original/edited comparisons, Lightroom ZIP download, and legal disclaimer.
 
