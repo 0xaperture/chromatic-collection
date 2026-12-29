@@ -11,35 +11,27 @@ const presets=[
 {id:'0x09',name:'Chroma Peak',cat:'color',kind:'Vivid color',desc:'Dramatic contrast, vivid greens and strong blues create an expressive color palette. Best when nature, landscape or bold color is the principal subject.',uses:['Landscapes','Wildlife','Colorful scenery'],colors:['#222e50','#215aab','#478a32','#d99c29','#c94d36']},
 {id:'0x0A',name:'Pastel Keepsake',cat:'analog',kind:'Soft portrait color',desc:'Soft, organic colors with luminous skin tones, creamy highlights, subdued greens and delicate film grain. A gentle, nostalgic look for capturing human moments with warmth and authenticity.',uses:['Portraits','Weddings','Family & senior sessions','Lifestyle'],colors:['#d9b49b','#e9d0b6','#b4af94','#8d9ea2','#53504c']}
 ];
-// The original files are untouched. Browser filters provide illustrative, non-Lightroom previews.
+// All comparisons use the supplied original and edited photographs.
 const examples={
- '0x01':{file:'P1010123.webp',editedFile:'P1010123-Duplicate.webp',ratio:'4 / 3',filter:'contrast(1.12) saturate(1.22) sepia(.07)'},
- '0x02':{file:'DSC08832_1.webp',editedFile:'DSC08832_1-2.webp',ratio:'1542 / 1031',filter:'contrast(1.20) saturate(.88) brightness(1.02)'},
- '0x03':{file:'AYR70057.webp',editedFile:'AYR70057-Duplicate.webp',ratio:'4 / 3',filter:'sepia(.24) saturate(1.22) contrast(1.06) brightness(1.04)'},
- '0x04':{file:'AY282543.webp',editedFile:'AY282543-2.webp',ratio:'3 / 4',filter:'contrast(.77) sepia(.25) saturate(.72) brightness(1.12)'},
- '0x05':{file:'AY282507.webp',editedFile:'AY282507-2.webp',ratio:'3 / 4',filter:'saturate(.65) contrast(1.22) brightness(.96) sepia(.05)'},
- '0x06':{file:'PA100273-Duplicate.webp',editedFile:'PA100273-Duplicate-2.webp',ratio:'4 / 3',filter:'contrast(1.08) saturate(.98) brightness(1.04)'},
- '0x07':{file:'AYR05537.webp',editedFile:'AYR05537-2.webp',ratio:'1365 / 2048',filter:'contrast(1.10) saturate(1.14) brightness(1.03)'},
- '0x08':{file:'P7130569.webp',editedFile:'P7130569-2.webp',ratio:'2047 / 1536',filter:'grayscale(1) contrast(1.24) brightness(1.02)'},
- '0x09':{file:'AY282319.webp',editedFile:'AY282319-2.webp',ratio:'4 / 3',filter:'saturate(1.65) contrast(1.23) brightness(.99)'},
- '0x0A':{file:'AYR05397-3.webp',editedFile:'AYR05397-4.webp',ratio:'1365 / 2048',filter:'contrast(.88) saturate(.86) sepia(.12) brightness(1.045)'}
+ '0x01':{file:'P1010123.webp',editedFile:'P1010123-Duplicate.webp',ratio:'4 / 3'},
+ '0x02':{file:'DSC08832_1.webp',editedFile:'DSC08832_1-2.webp',ratio:'1542 / 1031'},
+ '0x03':{file:'AYR70057.webp',editedFile:'AYR70057-Duplicate.webp',ratio:'4 / 3'},
+ '0x04':{file:'AY282543.webp',editedFile:'AY282543-2.webp',ratio:'3 / 4'},
+ '0x05':{file:'AY282507.webp',editedFile:'AY282507-2.webp',ratio:'3 / 4'},
+ '0x06':{file:'PA100273-Duplicate.webp',editedFile:'PA100273-Duplicate-2.webp',ratio:'4 / 3'},
+ '0x07':{file:'AYR05537.webp',editedFile:'AYR05537-2.webp',ratio:'1365 / 2048'},
+ '0x08':{file:'P7130569.webp',editedFile:'P7130569-2.webp',ratio:'2047 / 1536'},
+ '0x09':{file:'AY282319.webp',editedFile:'AY282319-2.webp',ratio:'4 / 3'},
+ '0x0A':{file:'AYR05397-3.webp',editedFile:'AYR05397-4.webp',ratio:'1365 / 2048'}
 };
-for(const p of presets){const e=examples[p.id];if(e){p.before='assets/'+e.file;p.after=e.editedFile?'assets/'+e.editedFile:null;p.filter=e.filter;p.ratio=e.ratio}}
+for(const p of presets){const e=examples[p.id];if(e){p.before='assets/'+e.file;p.after='assets/'+e.editedFile;p.ratio=e.ratio}}
 const gallery=document.querySelector('#gallery');
 for(const p of presets){
  const card=document.createElement('article'); card.className='preset'; card.dataset.category=p.cat; card.id=p.id;
- card.innerHTML=`<div class="compare" style="--palette:linear-gradient(120deg,${p.colors.join(',')});--photo-ratio:${p.ratio||'3 / 2'}"><div class="pane before"><img alt="Original photograph for ${p.name}" hidden><span class="placeholder">Original photo<br>coming soon</span></div><div class="pane after"><img alt="Photograph edited with ${p.name}" hidden><span class="placeholder">Edited photo<br>coming soon</span></div><span class="label before-label">BEFORE</span><span class="label after-label">AFTER · PREVIEW</span><div class="divider"><span class="handle" aria-hidden="true">‹ &nbsp; ›</span></div><input class="slider" type="range" min="0" max="100" value="50" aria-label="Compare original and ${p.name} preview" aria-valuetext="50% original, 50% edited"></div><div class="body"><div class="meta"><span>${p.id} / ${p.kind}</span><span class="swatches" aria-label="Illustrative color palette">${p.colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span></div><h3>${p.name}</h3><p>${p.desc}</p><div class="uses"><strong>Best for</strong><div class="tags">${p.uses.map(x=>`<span>${x}</span>`).join('')}</div></div></div><div class="upload"><label>Original photograph<input type="file" accept="image/*" data-side="before"></label><label>Preset-edited photograph<input type="file" accept="image/*" data-side="after"></label><button class="outline reset" type="button">Clear local preview</button><span class="upload-status" role="status"></span></div>`;
+ card.innerHTML=`<div class="compare" style="--palette:linear-gradient(120deg,${p.colors.join(',')});--photo-ratio:${p.ratio||'3 / 2'}"><div class="pane before"><img src="${p.before}" alt="Original photograph for ${p.name}"></div><div class="pane after"><img src="${p.after}" alt="Photograph edited with ${p.name}"></div><span class="label before-label">BEFORE</span><span class="label after-label">AFTER · EDITED</span><div class="divider"><span class="handle" aria-hidden="true">‹ &nbsp; ›</span></div><input class="slider" type="range" min="0" max="100" value="50" aria-label="Compare original and ${p.name} edit" aria-valuetext="50% original, 50% edited"></div><div class="body"><div class="meta"><span>${p.id} / ${p.kind}</span><span class="swatches" aria-label="Illustrative color palette">${p.colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span></div><h3>${p.name}</h3><p>${p.desc}</p><div class="uses"><strong>Best for</strong><div class="tags">${p.uses.map(x=>`<span>${x}</span>`).join('')}</div></div></div>`;
  gallery.append(card);
  const cmp=card.querySelector('.compare'),slider=card.querySelector('.slider');
  slider.addEventListener('input',()=>{cmp.style.setProperty('--pos',slider.value+'%');slider.setAttribute('aria-valuetext',`${slider.value}% original, ${100-slider.value}% edited`)});
- const urls={};
- const afterLabel=card.querySelector('.after-label');
- const setImage=(side,src,filter='')=>{const pane=card.querySelector('.pane.'+side),img=pane.querySelector('img'),placeholder=pane.querySelector('.placeholder');img.style.filter=filter||'none';if(src){img.src=src;img.hidden=false;placeholder.hidden=true}else{img.removeAttribute('src');img.hidden=true;placeholder.hidden=false}};
- const render=()=>{const before=urls.before||p.before;const publishedAfter=!urls.before&&p.after;const after=urls.after||publishedAfter||before;setImage('before',before);setImage('after',after,(urls.after||publishedAfter)?'':p.filter);afterLabel.textContent=urls.after?'AFTER · LOCAL EXPORT':publishedAfter?'AFTER · EDITED':'AFTER · PREVIEW';};
- render();
- const status=card.querySelector('.upload-status');
- for(const input of card.querySelectorAll('input[type=file]')) input.addEventListener('change',()=>{const f=input.files[0];if(!f)return;const side=input.dataset.side;const url=URL.createObjectURL(f);const trial=new Image();trial.onload=()=>{if(urls[side])URL.revokeObjectURL(urls[side]);urls[side]=url;render();status.textContent=side==='after'?'Local edited export loaded.':'Original loaded; preview applied unless you provide an edited export.'};trial.onerror=()=>{URL.revokeObjectURL(url);status.textContent='Unable to open that image. Try a JPG, PNG or WebP.'};trial.src=url});
- card.querySelector('.reset').addEventListener('click',()=>{for(const side of ['before','after']){if(urls[side])URL.revokeObjectURL(urls[side]);delete urls[side]}render();card.querySelectorAll('input[type=file]').forEach(el=>el.value='');status.textContent='Local preview cleared.'});
+
 }
 const filters=document.querySelectorAll('[data-filter]');filters.forEach(button=>button.addEventListener('click',()=>{filters.forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});let count=0;for(const card of gallery.children){card.hidden=button.dataset.filter!=='all'&&card.dataset.category!==button.dataset.filter;if(!card.hidden)count++}document.querySelector('#count').textContent=`${count} preset${count===1?'':'s'}`}));
-const toggle=document.querySelector('#previewToggle');toggle.addEventListener('click',()=>{const on=toggle.getAttribute('aria-pressed')!=='true';toggle.setAttribute('aria-pressed',String(on));toggle.textContent=on?'Hide photo preview':'Preview your photos';document.querySelector('#previewNote').hidden=!on;gallery.classList.toggle('preview-mode',on)});

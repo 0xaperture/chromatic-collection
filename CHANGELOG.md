@@ -1,5 +1,11 @@
 # Changelog
 
+## Volume 01 — gallery-only update
+
+- Added a Home link and linked the brand logos to the main 0xAperture landing page.
+- Removed local photo preview, image selection, and related browser rendering logic.
+- Kept all ten original/edited comparisons, Lightroom ZIP download, and legal disclaimer.
+
 ## Volume 01 — GitHub Pages package
 
 - Added the ten-preset XMP download and disclaimer.

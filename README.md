@@ -1,6 +1,6 @@
 # Chromatic Collection by 0xAperture
 
-A static photography preset showcase with ten original Lightroom XMP looks, before/after comparisons, local image previews, and a downloadable collection.
+A static photography preset showcase with ten original Lightroom XMP looks, before/after comparisons, and a downloadable collection. Visitors cannot upload or select their own photographs. The Home link returns to https://0xaperture.com/.
 
 ## Publish on GitHub Pages
 
@@ -15,4 +15,4 @@ No build tools, backend, API keys, or dependencies are required. You may also op
 
 The site photographs, branding, and preset designs are copyright Sonny Ayran / 0xAperture. All rights reserved. The author grants permission to download and use the presets to edit your own photographs, but does not grant redistribution or resale rights. Website photographs and branding are not released under an open-source license. Bundled fonts retain their own included OFL license texts.
 
-See [DISCLAIMER.md](DISCLAIMER.md). The browser previews are approximations; the included example edits are real supplied exports.
+See [DISCLAIMER.md](DISCLAIMER.md). All example edits are real supplied exports.
